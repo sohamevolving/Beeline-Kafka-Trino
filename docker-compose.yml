@@ -1,0 +1,22 @@
+services:
+  trino:
+    image: trinodb/trino:435
+    container_name: trino
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./trino/etc:/etc/trino:ro
+
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xmx1G"
+    healthcheck:
+      test:
+        - "CMD-SHELL"
+        - >
+          curl -sf http://localhost:8080/v1/info |
+          python3 -c "import sys,json; d=json.load(sys.stdin); sys.exit(0 if not d.get('starting',True) else 1)"
+      interval: 15s
+      timeout: 10s
+      retries: 20
+      start_period: 60s

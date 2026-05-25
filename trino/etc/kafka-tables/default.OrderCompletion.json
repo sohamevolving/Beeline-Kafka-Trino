@@ -1,0 +1,44 @@
+{
+  "tableName": "OrderCompletion",
+  "schemaName": "default",
+  "topicName": "OrderCompletion",
+  "key": {
+    "dataFormat": "raw",
+    "fields": [
+      {
+        "name": "order_key",
+        "dataFormat": "VARCHAR",
+        "type": "VARCHAR",
+        "hidden": false
+      }
+    ]
+  },
+  "message": {
+    "dataFormat": "json",
+    "fields": [
+      { "name": "event_id",                  "mapping": "eventId",                                              "type": "VARCHAR"   },
+      { "name": "event_time",                "mapping": "eventTime",                                            "type": "TIMESTAMP" },
+      { "name": "event_type",                "mapping": "eventType",                                            "type": "VARCHAR"   },
+      { "name": "domain",                    "mapping": "domain",                                               "type": "VARCHAR"   },
+      { "name": "title",                     "mapping": "title",                                                "type": "VARCHAR"   },
+      { "name": "description",               "mapping": "description",                                          "type": "VARCHAR"   },
+      { "name": "primary_intent",            "mapping": "event/order/primaryIntent",                            "type": "VARCHAR"   },
+      { "name": "secondary_intent",          "mapping": "event/order/secondaryIntent",                          "type": "VARCHAR"   },
+      { "name": "service_order_id",          "mapping": "event/order/serviceOrder/serviceOrderId",              "type": "VARCHAR"   },
+      { "name": "service_list",              "mapping": "event/order/serviceOrder/service",                     "type": "VARCHAR"   },
+      { "name": "product_offering_ids",      "mapping": "event/order/productOfferingId",                        "type": "VARCHAR"   },
+      { "name": "account_category_id",       "mapping": "event/order/accountCategoryId",                        "type": "INTEGER"   },
+      { "name": "account_segment_id",        "mapping": "event/order/accountSegmentId",                         "type": "INTEGER"   },
+      { "name": "service_internal_id",       "mapping": "event/order/serviceInternalId",                        "type": "BIGINT"    },
+      { "name": "service_internal_id_resets","mapping": "event/order/serviceInternalIdResets",                  "type": "INTEGER"   },
+      { "name": "offer_id",                  "mapping": "event/order/offerId",                                  "type": "BIGINT"    },
+      { "name": "creator_store_id",          "mapping": "event/order/creatorStoreId",                           "type": "VARCHAR"   },
+      { "name": "order_id",                  "mapping": "event/order/orderId",                                  "type": "VARCHAR"   },
+      { "name": "account_internal_id",       "mapping": "event/order/accountInternalId",                        "type": "BIGINT"    },
+      { "name": "create_who",                "mapping": "event/order/createWho",                                "type": "VARCHAR"   },
+      { "name": "order_type_id",             "mapping": "event/order/orderTypeId",                              "type": "INTEGER"   },
+      { "name": "create_dt",                 "mapping": "event/order/createDt",                                 "type": "TIMESTAMP" },
+      { "name": "customer_preferred_date",   "mapping": "event/order/customerPreferredDate",                    "type": "TIMESTAMP" }
+    ]
+  }
+}
